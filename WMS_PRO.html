@@ -12,13 +12,11 @@
       --nexo-blue: #1677c8;
       --nexo-blue-dark: #0f5da0;
       --nexo-blue-active: #2689dc;
-      --nexo-blue-hover: #1d80d4;
       --sidebar-bg: #f6f8fa;
       --sidebar-hover: #eaeff4;
       --sidebar-active: #dce8f5;
       --bg-app: #ffffff;
       --bg-subtle: #f8fafc;
-      --bg-card: #ffffff;
       --border-color: #d6dde5;
       --border-light: #e5ebf1;
       --text-main: #1b2430;
@@ -36,7 +34,6 @@
       --purple-bg: #f4f3ff;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
     }
 
@@ -62,7 +59,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Układ główny aplikacji */
     .app-shell {
       display: flex;
       flex-direction: column;
@@ -124,7 +120,7 @@
       background: #ffffff;
       color: var(--nexo-blue-dark);
       font-weight: 900;
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .top-nav-btn {
@@ -139,7 +135,6 @@
       cursor: pointer;
       font-size: 14px;
       flex-shrink: 0;
-      transition: background 0.12s ease;
     }
 
     .top-nav-btn:hover {
@@ -165,7 +160,6 @@
       cursor: pointer;
       border-right: 1px solid rgba(255, 255, 255, 0.14);
       white-space: nowrap;
-      transition: background 0.12s ease;
     }
 
     .top-tab:hover {
@@ -215,7 +209,6 @@
       gap: 5px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.12s ease;
     }
 
     .context-pill:hover {
@@ -234,7 +227,7 @@
       border-color: #fde68a;
     }
 
-    /* Pasek narzędzi kontekstowych pod górnym paskiem */
+    /* Pasek narzędzi kontekstowych */
     .action-ribbon {
       height: 32px;
       background: #ffffff;
@@ -274,7 +267,6 @@
       gap: 5px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.12s ease;
     }
 
     .ribbon-btn:hover {
@@ -308,7 +300,7 @@
       margin: 0 2px;
     }
 
-    /* Obszar roboczy: lewe drzewo + główna treść */
+    /* Obszar roboczy */
     .workspace {
       display: flex;
       flex: 1;
@@ -317,7 +309,6 @@
       position: relative;
     }
 
-    /* Lewy panel drzewa nawigacji */
     .left-sidebar {
       width: 215px;
       min-width: 180px;
@@ -328,7 +319,6 @@
       flex-direction: column;
       user-select: none;
       flex-shrink: 0;
-      transition: width 0.16s ease;
     }
 
     .left-sidebar.collapsed {
@@ -359,7 +349,6 @@
 
     .sidebar-search-input:focus {
       border-color: var(--accent-blue);
-      box-shadow: 0 0 0 2px rgba(22, 119, 200, 0.12);
     }
 
     .sidebar-search-pin {
@@ -415,7 +404,6 @@
       color: var(--text-main);
       cursor: pointer;
       border-left: 3px solid transparent;
-      transition: background 0.1s ease;
     }
 
     .tree-item:hover {
@@ -464,7 +452,6 @@
       color: var(--text-muted);
     }
 
-    /* Główny obszar treści */
     .main-content {
       flex: 1;
       min-width: 0;
@@ -486,7 +473,6 @@
       display: flex;
     }
 
-    /* Nagłówek modułu w stylu nexo (np. FO Odbiór, SP Sprzedaż) */
     .module-header {
       padding: 8px 14px 6px 14px;
       border-bottom: 1px solid var(--border-light);
@@ -555,7 +541,6 @@
       color: var(--text-main);
     }
 
-    /* Zakładki podrzędne (np. DO PRZETWORZENIA / PRZETWORZONE / WSZYSTKIE) */
     .subtabs-bar {
       padding: 0 14px;
       background: #ffffff;
@@ -582,7 +567,6 @@
       cursor: pointer;
       border-bottom: 2px solid transparent;
       white-space: nowrap;
-      transition: all 0.12s ease;
     }
 
     .subtab:hover {
@@ -594,7 +578,6 @@
       border-bottom-color: var(--accent-blue);
     }
 
-    /* Pasek filtrów */
     .filter-bar {
       padding: 6px 14px;
       background: #fbfcfd;
@@ -616,7 +599,7 @@
       color: var(--text-muted);
     }
 
-    .filter-select, .filter-input {
+    .filter-input {
       height: 24px;
       padding: 0 7px;
       border: 1px solid var(--border-color);
@@ -627,11 +610,10 @@
       outline: none;
     }
 
-    .filter-select:focus, .filter-input:focus {
+    .filter-input:focus {
       border-color: var(--accent-blue);
     }
 
-    /* Przyciski ogólne */
     .btn {
       height: 28px;
       padding: 0 11px;
@@ -647,7 +629,6 @@
       gap: 6px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.12s ease;
     }
 
     .btn:hover {
@@ -692,7 +673,6 @@
       font-size: 11px;
     }
 
-    /* Tabele danych w stylu ERP */
     .grid-split {
       flex: 1;
       display: flex;
@@ -733,7 +713,6 @@
     table.erp-table tbody tr {
       border-bottom: 1px solid var(--border-light);
       cursor: pointer;
-      transition: background 0.08s ease;
     }
 
     table.erp-table tbody tr:nth-child(even) {
@@ -755,21 +734,15 @@
       vertical-align: middle;
     }
 
-    table.erp-table tbody td.wrap-col {
-      white-space: normal;
-      min-width: 180px;
-    }
-
     .num-col {
       text-align: right !important;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Dolny panel szczegółów rekordu */
     .detail-pane {
-      height: 185px;
-      min-height: 120px;
+      height: 175px;
+      min-height: 110px;
       max-height: 45%;
       border-top: 2px solid var(--border-color);
       background: #ffffff;
@@ -793,17 +766,11 @@
       font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--text-muted);
-      cursor: pointer;
+      color: var(--accent-blue);
       height: 28px;
       display: inline-flex;
       align-items: center;
-      border-bottom: 2px solid transparent;
-    }
-
-    .detail-tab.active {
-      color: var(--accent-blue);
-      border-bottom-color: var(--accent-blue);
+      border-bottom: 2px solid var(--accent-blue);
     }
 
     .detail-body {
@@ -813,7 +780,6 @@
       font-size: 11.5px;
     }
 
-    /* Odznaki statusów */
     .pill {
       display: inline-flex;
       align-items: center;
@@ -831,7 +797,7 @@
     .pill-red { background: var(--danger-bg); color: var(--danger); }
     .pill-purple { background: var(--purple-bg); color: var(--purple); }
 
-    /* Układ kafelkowy Infoserwisu w stylu Subiekt nexo PRO (image_1de28a.png) */
+    /* Kafelkowy Infoserwis w stylu Subiekt nexo PRO */
     .nexo-infoserwis-wrap {
       padding: 8px 12px 14px 12px;
       background: #eef2f6;
@@ -932,9 +898,10 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       color: #1b2430;
       flex-shrink: 0;
+      background: #ffffff;
     }
 
     .nexo-ring-badge.muted {
@@ -951,7 +918,6 @@
       .nexo-tiles-grid { grid-template-columns: 1fr; }
     }
 
-    /* Menu kontekstowe (prawy przycisk lub "trzy kropki") */
     .context-menu {
       position: fixed;
       z-index: 950;
@@ -1018,7 +984,6 @@
       color: var(--text-main);
     }
 
-    /* Modale */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1108,10 +1073,6 @@
       gap: 4px;
     }
 
-    .form-field.full {
-      grid-column: 1 / -1;
-    }
-
     .form-label {
       font-size: 11px;
       font-weight: 600;
@@ -1132,7 +1093,6 @@
 
     .form-control:focus, .form-textarea:focus {
       border-color: var(--accent-blue);
-      box-shadow: 0 0 0 2px rgba(22, 119, 200, 0.12);
     }
 
     .form-textarea {
@@ -1142,7 +1102,6 @@
       font-size: 11px;
     }
 
-    /* Toast powiadomienia */
     .toast-container {
       position: fixed;
       bottom: 14px;
@@ -1162,19 +1121,12 @@
       font-size: 11.5px;
       box-shadow: var(--shadow-md);
       border-left: 4px solid var(--accent-blue);
-      animation: fadeInToast 0.15s ease;
     }
 
     .toast.success { border-left-color: #22a06b; }
     .toast.warning { border-left-color: #e69000; }
     .toast.error { border-left-color: #e03131; }
 
-    @keyframes fadeInToast {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Siatka mapy magazynu WMS (6 000 miejsc: strefy A-F, regały 001-020, miejsca 001-050) */
     .wms-top-controls {
       padding: 8px 14px;
       background: var(--bg-subtle);
@@ -1241,7 +1193,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.08s ease;
     }
 
     .wms-slot:hover {
@@ -1320,9 +1271,6 @@
         z-index: 600;
         box-shadow: var(--shadow-md);
       }
-      .left-sidebar.collapsed {
-        width: 0;
-      }
     }
   </style>
 </head>
@@ -1336,7 +1284,6 @@
           <span>ROB-LOG)</span>
         </div>
         <button type="button" class="top-nav-btn" id="toggleSidebarBtn" title="Pokaż / ukryj menu boczne">☰</button>
-        <button type="button" class="top-nav-btn" id="favTopBtn" title="Ulubione widoki">☆</button>
         <button type="button" class="top-nav-btn" id="backHistoryBtn" title="Cofnij widok">←</button>
         <button type="button" class="top-nav-btn" id="forwardHistoryBtn" title="Dalej">→</button>
 
@@ -1363,10 +1310,9 @@
       <div class="top-bar-right">
         <button type="button" class="context-pill" id="topKsefPill" title="Wirtualny KSeF i wymiana z Arkuszami Google">☁ KSeF</button>
         <button type="button" class="context-pill" id="topCompanyPill" title="Zaloguj się do firmy ucznia lub utwórz własny podmiot">🔑 Brak firmy</button>
-        <button type="button" class="context-pill" id="topAdminPill" title="Tryb administratora (hasło: Rob@l7559)">🛡 Admin</button>
+        <button type="button" class="context-pill" id="topAdminPill" title="Tryb administratora">🛡 Admin</button>
         <button type="button" class="context-pill" id="topMagPill" title="Magazyn główny WMS (6 000 miejsc)">🏬 MAG (6000)</button>
         <button type="button" class="context-pill" id="topDatePill" title="Data systemowa ROB-LOG">11-12-2026</button>
-        <button type="button" class="context-pill" id="topHelpPill" title="Instrukcja i skróty">POMOC</button>
         <button type="button" class="context-pill" id="topMailPill" title="Poczta między stanowiskami">✉ <span class="mono" id="topMailBadge">0</span></button>
       </div>
     </header>
@@ -1391,7 +1337,6 @@
 
     <!-- OBSZAR ROBOCZY -->
     <div class="workspace">
-      <!-- LEWE DRZEWO NAWIGACJI -->
       <aside class="left-sidebar" id="leftSidebar">
         <div class="sidebar-search-box">
           <input type="text" class="sidebar-search-input" id="sidebarSearchInput" placeholder="Szukaj poleceń..." />
@@ -1456,9 +1401,6 @@
             <div class="tree-item" data-view="ksef" data-ksef-sub="odbior">
               <span class="tree-item-label">📥 Odbiór i przyjęcie FZ→PZ</span>
             </div>
-            <div class="tree-item" data-view="ksef" data-ksef-sub="wysylka">
-              <span class="tree-item-label">📤 Wysyłka KSeF (NIP/ID/Uczeń)</span>
-            </div>
             <div class="tree-item" data-view="ksef" data-ksef-sub="arkusz">
               <span class="tree-item-label">📊 Arkusze Google / CSV</span>
             </div>
@@ -1504,11 +1446,8 @@
         </div>
       </aside>
 
-      <!-- GŁÓWNA PRZESTRZEŃ WIDOKÓW -->
       <main class="main-content">
-        <!-- =================================================================
-             WIDOK 1: INFOSERWIS (KAFELKOWY PULPIT W STYLU SUBIEKT NEXO PRO)
-             ================================================================= -->
+        <!-- WIDOK 1: INFOSERWIS -->
         <section class="view-container active" id="view-infoserwis">
           <div class="nexo-infoserwis-wrap">
             <div class="nexo-subtoolbar">
@@ -1517,13 +1456,12 @@
                 <button type="button" class="nexo-tile-link" id="nexoQuickActionsBtn">✎ Szybkie akcje (Firma / KSeF / ZD / WMS)</button>
                 <button type="button" class="nexo-tile-link" id="nexoAdminLockBtn">🛡 Logowanie administratora</button>
               </div>
-              <span style="font-size:11px; color:var(--text-muted);" id="nexoInfoLastUpdate">
+              <span style="font-size:11px; color:var(--text-muted);">
                 SYMULATOR ERP/WMS ROB-LOG • Start zerowy • Podmioty uczniów chronione (max 100)
               </span>
             </div>
 
             <div class="nexo-tiles-grid">
-              <!-- Kafelek 1: POMOC I PODMIOT UCZNIA -->
               <div class="nexo-tile">
                 <div class="nexo-tile-header"><span>POMOC I PODMIOT UCZNIA</span></div>
                 <div class="nexo-tile-body">
@@ -1541,7 +1479,6 @@
                 </div>
               </div>
 
-              <!-- Kafelek 2: SPRZEDAŻ DZIENNA -->
               <div class="nexo-tile">
                 <div class="nexo-tile-header"><span>SPRZEDAŻ DZIENNA</span></div>
                 <div class="nexo-tile-body">
@@ -1556,7 +1493,6 @@
                 </div>
               </div>
 
-              <!-- Kafelek 3: ZAMÓWIENIA DO DOSTAWCY (ZD) -->
               <div class="nexo-tile">
                 <div class="nexo-tile-header"><span>ZAMÓWIENIA DO DOSTAWCY (ZD)</span></div>
                 <div class="nexo-tile-body">
@@ -1570,7 +1506,6 @@
                 </div>
               </div>
 
-              <!-- Kafelek 4: DOKUMENTY FINANSOWE -->
               <div class="nexo-tile">
                 <div class="nexo-tile-header"><span>DOKUMENTY FINANSOWE</span></div>
                 <div class="nexo-tile-body" style="display:flex; align-items:center; gap:10px;">
@@ -1585,7 +1520,6 @@
                 </div>
               </div>
 
-              <!-- Kafelek 5: STAN MAGAZYNU WMS -->
               <div class="nexo-tile">
                 <div class="nexo-tile-header"><span>STAN MAGAZYNU WMS</span></div>
                 <div class="nexo-tile-body">
@@ -1598,7 +1532,6 @@
                 </div>
               </div>
 
-              <!-- Kafelek 6: POCZTA STANOWISK -->
               <div class="nexo-tile">
                 <div class="nexo-tile-header"><span>POCZTA STANOWISK</span></div>
                 <div class="nexo-tile-body" id="tileLastMailBox" style="font-size:11px; color:var(--text-muted);">
@@ -1609,7 +1542,6 @@
                 </div>
               </div>
 
-              <!-- Kafelek 7: KURSY WALUT & ARKUSZ -->
               <div class="nexo-tile">
                 <div class="nexo-tile-header"><span>KURSY WALUT &amp; ARKUSZ</span></div>
                 <div class="nexo-tile-body">
@@ -1622,7 +1554,6 @@
                 </div>
               </div>
 
-              <!-- Kafelek 8: DZIENNIK ZDARZEŃ -->
               <div class="nexo-tile">
                 <div class="nexo-tile-header"><span>DZIENNIK ZDARZEŃ</span></div>
                 <div class="nexo-tile-body" id="infoRecentEventsBox" style="font-size:11px; color:var(--text-muted);">
@@ -1636,9 +1567,7 @@
           </div>
         </section>
 
-        <!-- =================================================================
-             WIDOK 2: DOKUMENTY SPRZEDAŻY (FS / PA)
-             ================================================================= -->
+        <!-- WIDOK 2: DOKUMENTY SPRZEDAŻY -->
         <section class="view-container" id="view-sprzedaz">
           <div class="module-header">
             <div class="module-title-group">
@@ -1691,7 +1620,7 @@
 
             <div class="detail-pane">
               <div class="detail-tabs">
-                <span class="detail-tab active">WIZYTÓWKA DOKUMENTU</span>
+                <span class="detail-tab">WIZYTÓWKA DOKUMENTU</span>
               </div>
               <div class="detail-body" id="salesDetailBody">
                 Brak zaznaczonego dokumentu sprzedaży. Kliknij „+ Wystaw dokument sprzedaży”.
@@ -1700,9 +1629,7 @@
           </div>
         </section>
 
-        <!-- =================================================================
-             WIDOK 3: ZAKUP I E-FAKTURY (WIRTUALNY KSEF + ARKUSZE GOOGLE)
-             ================================================================= -->
+        <!-- WIDOK 3: ZAKUP I E-FAKTURY (KSEF) -->
         <section class="view-container" id="view-ksef">
           <div class="module-header">
             <div class="module-title-group">
@@ -1760,7 +1687,7 @@
 
             <div class="detail-pane">
               <div class="detail-tabs">
-                <span class="detail-tab active">POZYCJE E-FAKTURY I LOKALIZACJA WMS</span>
+                <span class="detail-tab">POZYCJE E-FAKTURY I LOKALIZACJA WMS</span>
               </div>
               <div class="detail-body" id="ksefDetailBody">
                 Wybierz e-Fakturę z listy, aby podejrzeć pozycje towarowe lub przyjąć ją jako FZ + PZ na wybrane miejsce WMS.
@@ -1769,9 +1696,7 @@
           </div>
         </section>
 
-        <!-- =================================================================
-             WIDOK 4: ZAMÓWIENIA DO DOSTAWCY (ZD) I POCZTA STANOWISK
-             ================================================================= -->
+        <!-- WIDOK 4: ZAMÓWIENIA DO DOSTAWCY (ZD) I POCZTA STANOWISK -->
         <section class="view-container" id="view-zamowienia-mail">
           <div class="module-header">
             <div class="module-title-group">
@@ -1788,7 +1713,6 @@
           </div>
 
           <div class="two-col-split">
-            <!-- Lewa kolumna: Zamówienia do dostawcy (ZD) i skrzynka zamówień -->
             <div class="panel-box">
               <div class="panel-box-header">
                 <span>📦 Zamówienia do dostawcy (ZD) / Skrzynka zamówień</span>
@@ -1812,7 +1736,6 @@
               </div>
             </div>
 
-            <!-- Prawa kolumna: Poczta / Komunikator między stanowiskami -->
             <div class="panel-box">
               <div class="panel-box-header">
                 <span>✉ Komunikator / Poczta między stanowiskami (a la e-mail)</span>
@@ -1825,9 +1748,7 @@
           </div>
         </section>
 
-        <!-- =================================================================
-             WIDOK 5: MAGAZYN WMS (6 000 LOKALIZACJI: A-F, REGAŁY 001-020, MIEJSCA 001-050)
-             ================================================================= -->
+        <!-- WIDOK 5: MAGAZYN WMS (6 000 LOKALIZACJI) -->
         <section class="view-container" id="view-magazyn">
           <div class="module-header">
             <div class="module-title-group">
@@ -1866,9 +1787,9 @@
 
           <div class="wms-racks-grid" id="wmsRacksGrid"></div>
 
-          <div class="detail-pane" style="height:165px;">
+          <div class="detail-pane" style="height:155px;">
             <div class="detail-tabs">
-              <span class="detail-tab active">STANY MAGAZYNOWE I WYBRANA LOKALIZACJA WMS</span>
+              <span class="detail-tab">STANY MAGAZYNOWE I WYBRANA LOKALIZACJA WMS</span>
             </div>
             <div class="detail-body" id="wmsSelectedSlotDetail">
               Kliknij dowolne miejsce z 6 000 lokalizacji powyżej (np. A-001-001), aby zobaczyć przypisany asortyment lub wykonać operację magazynową.
@@ -1876,9 +1797,7 @@
           </div>
         </section>
 
-        <!-- =================================================================
-             WIDOK 6: DOKUMENTY MAGAZYNOWE (PZ/WZ/PW/RW/MM/INW) I FINANSOWE (KP/KW/WB/PK/ND)
-             ================================================================= -->
+        <!-- WIDOK 6: DOKUMENTY MAGAZYNOWE I FINANSOWE -->
         <section class="view-container" id="view-dok-mag-fin">
           <div class="module-header">
             <div class="module-title-group">
@@ -1942,9 +1861,7 @@
           </div>
         </section>
 
-        <!-- =================================================================
-             WIDOK 7: KARTOTEKI (ASORTYMENT + KOMPLETY + KLIENCI / DOSTAWCY)
-             ================================================================= -->
+        <!-- WIDOK 7: KARTOTEKI -->
         <section class="view-container" id="view-kartoteki">
           <div class="module-header">
             <div class="module-title-group">
@@ -2007,16 +1924,14 @@
           </div>
         </section>
 
-        <!-- =================================================================
-             WIDOK 8: PODMIOTY UCZNIÓW (MAX 100, PIN + HASŁO PODMIOTU + ADMIN)
-             ================================================================= -->
+        <!-- WIDOK 8: PODMIOTY UCZNIÓW -->
         <section class="view-container" id="view-podmioty-uczniow">
           <div class="module-header">
             <div class="module-title-group">
               <span class="module-code-box">UCZ</span>
               <div>
                 <div class="module-title">Podmioty uczniów (limit 100 • PIN + hasło podmiotu • ochrona admina)</div>
-                <div class="module-subtitle">Każdy uczeń zakłada własny PIN i hasło podmiotu. Edycja i usuwanie dostępne tylko dla właściciela lub administratora (Rob@l7559).</div>
+                <div class="module-subtitle">Każdy uczeń zakłada własny PIN i hasło podmiotu. Edycja i usuwanie dostępne tylko dla właściciela lub administratora.</div>
               </div>
             </div>
             <div class="module-kpis">
@@ -2047,15 +1962,13 @@
     </div>
   </div>
 
-  <!-- MENU KONTEKSTOWE ("TRZY KROPKI" / PRAWY PRZYCISK) -->
+  <!-- MENU KONTEKSTOWE -->
   <div class="context-menu" id="contextMenu"></div>
 
-  <!-- KONTENER TOASTÓW -->
+  <!-- TOASTY -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- =====================================================================
-       MODAL 1: ZAŁÓŻ PODMIOT UCZNIA (PIN + HASŁO PODMIOTU)
-       ===================================================================== -->
+  <!-- MODAL 1: ZAŁÓŻ PODMIOT UCZNIA -->
   <div class="modal-backdrop" id="createStudentModal">
     <div class="modal-card narrow">
       <div class="modal-header">
@@ -2099,9 +2012,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 2: LOGOWANIE DO PODMIOTU UCZNIA (WERYFIKACJA PIN + HASŁO PODMIOTU)
-       ===================================================================== -->
+  <!-- MODAL 2: LOGOWANIE DO PODMIOTU UCZNIA -->
   <div class="modal-backdrop" id="studentLoginModal">
     <div class="modal-card narrow">
       <div class="modal-header">
@@ -2134,9 +2045,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 3: WERYFIKACJA WŁAŚCICIELA LUB ADMINISTRATORA (EDYCJA / USUWANIE PODMIOTU)
-       ===================================================================== -->
+  <!-- MODAL 3: WERYFIKACJA WŁAŚCICIELA LUB ADMINISTRATORA -->
   <div class="modal-backdrop" id="verifyOwnerAdminModal">
     <div class="modal-card narrow">
       <div class="modal-header">
@@ -2152,7 +2061,7 @@
           </div>
           <div class="form-field">
             <label class="form-label">Hasło podmiotu lub Hasło Admina</label>
-            <input type="password" class="form-control" id="verifySecretInput" placeholder="Hasło podmiotu lub Rob@l7559" />
+            <input type="password" class="form-control" id="verifySecretInput" placeholder="Hasło podmiotu lub hasło Admina" />
           </div>
         </div>
       </div>
@@ -2163,9 +2072,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 4: EDYCJA PODMIOTU UCZNIA
-       ===================================================================== -->
+  <!-- MODAL 4: EDYCJA PODMIOTU UCZNIA -->
   <div class="modal-backdrop" id="editStudentModal">
     <div class="modal-card narrow">
       <div class="modal-header">
@@ -2210,9 +2117,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 5: LOGOWANIE ADMINISTRATORA (HASŁO: Rob@l7559)
-       ===================================================================== -->
+  <!-- MODAL 5: LOGOWANIE ADMINISTRATORA -->
   <div class="modal-backdrop" id="adminLoginModal">
     <div class="modal-card narrow">
       <div class="modal-header">
@@ -2235,9 +2140,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 6: NOWY DOKUMENT SPRZEDAŻY (FS / PA)
-       ===================================================================== -->
+  <!-- MODAL 6: NOWY DOKUMENT SPRZEDAŻY -->
   <div class="modal-backdrop" id="newSaleModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -2289,9 +2192,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 7: UTWÓRZ / WYŚLIJ E-FAKTURĘ WIRTUALNEGO KSEF
-       ===================================================================== -->
+  <!-- MODAL 7: UTWÓRZ / WYŚLIJ E-FAKTURĘ WIRTUALNEGO KSEF -->
   <div class="modal-backdrop" id="newKsefModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -2350,9 +2251,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 8: WYMIANA Z ARKUSZEM GOOGLE / CSV (STAN MAGAZYNOWY + KSEF)
-       ===================================================================== -->
+  <!-- MODAL 8: WYMIANA Z ARKUSZEM GOOGLE / CSV -->
   <div class="modal-backdrop" id="sheetsSyncModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -2382,9 +2281,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 9: NOWE ZAMÓWIENIE DO DOSTAWCY (ZD)
-       ===================================================================== -->
+  <!-- MODAL 9: NOWE ZAMÓWIENIE DO DOSTAWCY (ZD) -->
   <div class="modal-backdrop" id="newOrderModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -2428,9 +2325,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 10: NOWA WIADOMOŚĆ MIĘDZY STANOWISKAMI (POCZTA)
-       ===================================================================== -->
+  <!-- MODAL 10: NOWA WIADOMOŚĆ MIĘDZY STANOWISKAMI -->
   <div class="modal-backdrop" id="newMailModal">
     <div class="modal-card narrow">
       <div class="modal-header">
@@ -2458,9 +2353,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 11: OPERACJA MAGAZYNOWA (PZ / WZ / PW / RW / MM / INW)
-       ===================================================================== -->
+  <!-- MODAL 11: NOWY DOKUMENT MAGAZYNOWY -->
   <div class="modal-backdrop" id="whDocModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -2507,9 +2400,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 12: NOWY DOKUMENT FINANSOWY (KP / KW / WB / PK / ND)
-       ===================================================================== -->
+  <!-- MODAL 12: NOWY DOKUMENT FINANSOWY -->
   <div class="modal-backdrop" id="finDocModal">
     <div class="modal-card narrow">
       <div class="modal-header">
@@ -2549,9 +2440,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 13: NOWY TOWAR / KOMPLET ORAZ KONTRAHENT
-       ===================================================================== -->
+  <!-- MODAL 13: NOWY TOWAR / KOMPLET ORAZ KONTRAHENT -->
   <div class="modal-backdrop" id="newProductModal">
     <div class="modal-card narrow">
       <div class="modal-header">
@@ -2644,20 +2533,15 @@
     (function () {
       "use strict";
 
-      // =====================================================================
-      // STAŁE I KONFIGURACJA SYMULATORA ERP/WMS ROB-LOG
-      // =====================================================================
       const STORAGE_KEY = "ROBLOG_ERP_WMS_STATE_V1";
       const ADMIN_PASSWORD_SECRET = "Rob@l7559";
       const MAX_STUDENT_COMPANIES = 100;
       const GOOGLE_SHEET_ID = "1FiPBIeb6dzSiqW5EMwxUuRtY1e_aqS3CjX0HpyUDYAQ";
 
-      // Konfiguracja 6 000 miejsc WMS: 6 stref (A-F) * 20 regałów (001-020) * 50 miejsc (001-050) = 6 000
       const WMS_ZONES = ["A", "B", "C", "D", "E", "F"];
       const WMS_RACKS_PER_ZONE = 20;
       const WMS_SLOTS_PER_RACK = 50;
 
-      // Start zerowy — brak narzuconych towarów ani zakupów przy uruchomieniu
       function createZeroInitialState() {
         return {
           activeView: "infoserwis",
@@ -2673,20 +2557,19 @@
           activeStudentCompanyId: null,
           googleAppsScriptUrl: "",
           lastGeneratedCsv: "",
-          students: [],       // max 100 podmiotów uczniów { id, companyName, studentName, nip, pin, passwordHash, station, createdAt }
-          products: [],       // { id, index, name, kind, slot, stock, reserved, netPrice, vat, bundle }
-          contractors: [],    // { id, name, nip, role, city }
-          salesDocs: [],      // { id, number, type, date, buyer, issuer, productName, qty, net, vatRate, gross, ksefStatus }
-          ksefInbox: [],      // { id, number, date, seller, buyerTarget, index, name, slot, qty, netPrice, vatRate, net, gross, status, pzNumber }
-          supplierOrders: [], // { id, number, date, dueDate, requester, supplier, itemName, qty, unitPrice, gross, status, notes }
-          stationMails: [],   // { id, date, from, to, subject, body }
-          warehouseDocs: [],  // { id, number, type, date, productName, slot, qty, notes }
-          financialDocs: [],  // { id, number, type, date, party, amount, title }
-          eventsLog: []       // lista komunikatów tekstowych w dzienniku zdarzeń
+          students: [],
+          products: [],
+          contractors: [],
+          salesDocs: [],
+          ksefInbox: [],
+          supplierOrders: [],
+          stationMails: [],
+          warehouseDocs: [],
+          financialDocs: [],
+          eventsLog: []
         };
       }
 
-      // Prosty, deterministyczny skrót hasła / PIN-u do lokalnego przechowywania w przeglądarce
       function simpleHash(input) {
         const str = String(input || "");
         let h1 = 0x811c9dc5;
@@ -2742,9 +2625,6 @@
         }
       }
 
-      // =====================================================================
-      // POMOCNICZE FUNKCJE FORMATOWANIA I WALIDACJI
-      // =====================================================================
       function escapeHtml(value) {
         return String(value ?? "")
           .replace(/&/g, "&amp;")
@@ -2818,9 +2698,6 @@
         return "Stanowisko nieprzypisane (0)";
       }
 
-      // =====================================================================
-      // NAWIGACJA PO WIDOKACH I ZAKŁADKACH
-      // =====================================================================
       function switchView(viewName, recordHistory = true) {
         const validViews = [
           "infoserwis",
@@ -2860,9 +2737,6 @@
         renderAll();
       }
 
-      // =====================================================================
-      // LOGIKA STANÓW MAGAZYNOWYCH I EKSPORTU CSV / ARKUSZA GOOGLE
-      // =====================================================================
       function adjustProductStock(productOrData, deltaQty, targetSlot) {
         const slotFormatted = normalizeSlotCode(targetSlot) || normalizeSlotCode(productOrData?.slot) || "A-001-001";
         let existing = null;
@@ -2954,9 +2828,6 @@
         }
       }
 
-      // =====================================================================
-      // RENDEROWANIE WSZYSTKICH WIDOKÓW
-      // =====================================================================
       function renderAll() {
         renderTopBarStatus();
         renderInfoserwisTiles();
@@ -3489,9 +3360,6 @@
         }
       }
 
-      // =====================================================================
-      // WERYFIKACJA WŁAŚCICIELA PODMIOTU LUB ADMINISTRATORA (EDYCJA / USUWANIE)
-      // =====================================================================
       let pendingOwnerAdminCallback = null;
 
       function requestOwnerOrAdminVerification(studentObj, actionLabel, onSuccess) {
@@ -3533,9 +3401,6 @@
         }
       });
 
-      // =====================================================================
-      // PODMIOTY UCZNIÓW — TWORZENIE, LOGOWANIE, EDYCJA, USUWANIE
-      // =====================================================================
       function openCreateStudentModal() {
         if (state.students.length >= MAX_STUDENT_COMPANIES) {
           showToast(`Osiągnięto limit ${MAX_STUDENT_COMPANIES} podmiotów uczniów. Administrator może zwolnić miejsce.`, "warning");
@@ -3654,9 +3519,8 @@
           openModal("editStudentModal");
         };
 
-        const fn = () => runOpen();
-        fn._studentId = st.id;
-        requestOwnerOrAdminVerification(st, "edycja podmiotu", fn);
+        runOpen._studentId = st.id;
+        requestOwnerOrAdminVerification(st, "edycja podmiotu", runOpen);
       }
 
       document.getElementById("saveEditStudentBtn").addEventListener("click", () => {
@@ -3722,9 +3586,6 @@
         requestOwnerOrAdminVerification(st, "usunięcie podmiotu", runDelete);
       }
 
-      // =====================================================================
-      // ADMINISTRATOR (HASŁO: Rob@l7559)
-      // =====================================================================
       function openAdminLoginModal() {
         document.getElementById("adminPasswordInput").value = "";
         openModal("adminLoginModal");
@@ -3753,9 +3614,6 @@
         showToast("Wylogowano z trybu administratora.", "info");
       });
 
-      // =====================================================================
-      // DOKUMENTY SPRZEDAŻY (FS / PA) + AUTOMATYCZNE WZ I KSEF
-      // =====================================================================
       document.getElementById("openNewSaleModalBtn").addEventListener("click", () => {
         populateSelectOptions();
         document.getElementById("saleBuyerName").value = "";
@@ -3785,7 +3643,6 @@
           return;
         }
 
-        // Zmniejszenie stanu magazynowego i wystawienie powiązanego WZ
         adjustProductStock(prod, -qty, prod.slot);
         const wzNum = `WZ/2026/${String(state.warehouseDocs.length + 1).padStart(4, "0")}`;
         state.warehouseDocs.unshift({
@@ -3796,7 +3653,7 @@
           productName: `${prod.index} — ${prod.name}`,
           slot: prod.slot,
           qty,
-          notes: `Wydanie do dokumentu sprzedaży`
+          notes: "Wydanie do dokumentu sprzedaży"
         });
 
         const net = Number((qty * (Number(prod.netPrice) || 0)).toFixed(2));
@@ -3828,10 +3685,7 @@
         showToast(`Wystawiono dokument ${docNumber} i wydanie ${wzNum}.`, "success");
       });
 
-      // =====================================================================
-      // WIRTUALNY KSEF I PRZYJĘCIA FZ -> PZ (POWIĘKSZENIE STANÓW + ARKUSZ)
-      // =====================================================================
-      document.getElementById("openNewKsefModalBtn").addEventListener("click", () => {
+      document.getElementById("openNewKsefInvoiceBtn").addEventListener("click", () => {
         const company = getActiveStudentCompany();
         document.getElementById("ksefSellerInput").value = "";
         document.getElementById("ksefBuyerTargetInput").value = company ? `${company.nip} — ${company.companyName}` : "";
@@ -3943,9 +3797,6 @@
         showToast(`Przyjęto towar (${pzNum}): +${formatQty(inv.qty)} szt na miejsce ${slot}.`, "success");
       }
 
-      // =====================================================================
-      // ARKUSZE GOOGLE / CSV — EKSPORT, IMPORT I WYMIANA
-      // =====================================================================
       function openGoogleSheetsSyncModal() {
         document.getElementById("googleScriptUrlInput").value = state.googleAppsScriptUrl || "";
         document.getElementById("sheetsDataTextarea").value = buildStocksCsvContent();
@@ -3974,7 +3825,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `stany-wms-roblog-2026-12-11.csv`;
+        a.download = "stany-wms-roblog-2026-12-11.csv";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -3991,7 +3842,6 @@
 
         state.googleAppsScriptUrl = (document.getElementById("googleScriptUrlInput").value || "").trim();
 
-        // Obsługa JSON z Arkusza Google (np. { products: [...], ksefInvoices: [...] })
         if (rawText.startsWith("{") || rawText.startsWith("[")) {
           try {
             const parsed = JSON.parse(rawText);
@@ -4049,7 +3899,6 @@
           }
         }
 
-        // Obsługa CSV oddzielanego średnikiem lub przecinkiem
         const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         if (!lines.length) return;
         const sep = lines[0].includes(";") ? ";" : ",";
@@ -4088,9 +3937,6 @@
         showToast("Wysłano żądanie synchronizacji do Google Apps Script.", "success");
       });
 
-      // =====================================================================
-      // ZAMÓWIENIA DO DOSTAWCY (ZD) ORAZ POCZTA MIĘDZY STANOWISKAMI
-      // =====================================================================
       document.getElementById("openNewOrderModalBtn").addEventListener("click", () => {
         document.getElementById("orderSupplierInput").value = "";
         document.getElementById("orderItemNameInput").value = "";
@@ -4134,7 +3980,6 @@
 
         state.supplierOrders.unshift(order);
 
-        // Automatyczny wpis do poczty stanowisk informujący o zamówieniu ZD
         state.stationMails.unshift({
           id: "mail_" + Date.now(),
           date: "2026-12-11",
@@ -4217,9 +4062,6 @@
         showToast("Wysłano wiadomość między stanowiskami.", "success");
       });
 
-      // =====================================================================
-      // DOKUMENTY MAGAZYNOWE (PZ/WZ/PW/RW/MM/INW) I FINANSOWE (KP/KW/WB/PK/ND)
-      // =====================================================================
       function openWhDocModal(presetType = "PZ") {
         populateSelectOptions();
         document.getElementById("whDocType").value = presetType;
@@ -4349,9 +4191,6 @@
         showToast(`Zaksięgowano dokument ${num}.`, "success");
       });
 
-      // =====================================================================
-      // KARTOTEKI (ASORTYMENT / KOMPLETY + KONTRAHENCI) I MENU "TRZY KROPKI"
-      // =====================================================================
       document.getElementById("openNewProductBtn").addEventListener("click", () => {
         document.getElementById("prodIndexInput").value = "";
         document.getElementById("prodKindInput").value = "TOWAR";
@@ -4432,7 +4271,6 @@
         showToast(`Dodano kontrahenta „${name}”.`, "success");
       });
 
-      // Menu kontekstowe "⋮"
       const contextMenuEl = document.getElementById("contextMenu");
 
       function openRowContextMenu(clientX, clientY, type, id) {
@@ -4560,9 +4398,6 @@
         }
       });
 
-      // =====================================================================
-      // ZDARZENIA GLOBALNE, ZAKŁADKI, DRZEWO, MODALE I PRZYCISKI
-      // =====================================================================
       document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("infoserwis"));
 
       document.getElementById("toggleSidebarBtn").addEventListener("click", () => {
@@ -4617,7 +4452,6 @@
         });
       });
 
-      // Przyciski paska górnego i paska akcji
       document.getElementById("topKsefPill").addEventListener("click", () => switchView("ksef"));
       document.getElementById("topCompanyPill").addEventListener("click", () => openStudentLoginModal(state.activeStudentCompanyId || ""));
       document.getElementById("topAdminPill").addEventListener("click", openAdminLoginModal);
@@ -4626,7 +4460,7 @@
       document.getElementById("sidebarAdminBtn").addEventListener("click", openAdminLoginModal);
 
       document.getElementById("ribbonNewBtn").addEventListener("click", () => {
-        if (state.activeView === "ksef") openNewKsefModalBtnClick();
+        if (state.activeView === "ksef") document.getElementById("openNewKsefInvoiceBtn").click();
         else if (state.activeView === "zamowienia-mail") document.getElementById("openNewOrderModalBtn").click();
         else if (state.activeView === "magazyn") openWhDocModal("PZ");
         else if (state.activeView === "dok-mag-fin") openWhDocModal("PZ");
@@ -4635,10 +4469,6 @@
         else document.getElementById("openNewSaleModalBtn").click();
       });
 
-      function openNewKsefModalBtnClick() {
-        document.getElementById("openNewKsefModalBtn").click();
-      }
-
       document.getElementById("ribbonShowBtn").addEventListener("click", () => {
         if (state.activeView === "infoserwis") switchView("sprzedaz");
         else showToast("Szczegóły zaznaczonego rekordu są widoczne w dolnym panelu.", "info");
@@ -4646,12 +4476,8 @@
 
       document.getElementById("ribbonKsefSyncBtn").addEventListener("click", openGoogleSheetsSyncModal);
       document.getElementById("ribbonOrdersBtn").addEventListener("click", () => switchView("zamowienia-mail"));
-      document.getElementById("ribbonExportCsvBtn").addEventListener("click", () => {
-        openGoogleSheetsSyncModal();
-      });
-      document.getElementById("ribbonImportCsvBtn").addEventListener("click", () => {
-        openGoogleSheetsSyncModal();
-      });
+      document.getElementById("ribbonExportCsvBtn").addEventListener("click", openGoogleSheetsSyncModal);
+      document.getElementById("ribbonImportCsvBtn").addEventListener("click", openGoogleSheetsSyncModal);
 
       document.getElementById("ribbonDeleteBtn").addEventListener("click", () => {
         if (state.activeView === "sprzedaz" && state.selectedSaleId) {
@@ -4671,7 +4497,6 @@
         }
       });
 
-      // Kafelki Infoserwisu
       document.getElementById("nexoRefreshTilesBtn").addEventListener("click", () => {
         renderAll();
         showToast("Odświeżono kafelki Infoserwisu ROB-LOG.", "info");
@@ -4705,7 +4530,6 @@
       document.getElementById("openCreateStudentBtn").addEventListener("click", openCreateStudentModal);
       document.getElementById("openStudentLoginBtn").addEventListener("click", () => openStudentLoginModal());
 
-      // Podzakładki sprzedaży i KSeF
       document.querySelectorAll("#salesSubtabs .subtab").forEach((st) => {
         st.addEventListener("click", () => {
           document.querySelectorAll("#salesSubtabs .subtab").forEach((x) => x.classList.remove("active"));
@@ -4729,7 +4553,6 @@
         });
       });
 
-      // Strefy WMS (A-F) i wyszukiwanie w tabelach
       document.querySelectorAll("#wmsZonesBar button[data-zone]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.activeWmsZone = btn.getAttribute("data-zone") || "A";
@@ -4742,7 +4565,6 @@
       document.getElementById("ksefSearchInput").addEventListener("input", renderKsefView);
       document.getElementById("productSearchInput").addEventListener("input", renderKartotekiView);
 
-      // Delegacja kliknięć w tabelach i kafelkach WMS
       document.addEventListener("click", (e) => {
         const dotsBtn = e.target.closest(".dots-btn");
         if (dotsBtn) {
@@ -4803,7 +4625,6 @@
         }
       });
 
-      // Zamykanie modali przez [data-close-modal] oraz kliknięcie w tło
       document.querySelectorAll("[data-close-modal]").forEach((btn) => {
         btn.addEventListener("click", () => {
           closeModal(btn.getAttribute("data-close-modal"));
@@ -4818,9 +4639,6 @@
         });
       });
 
-      // =====================================================================
-      // INICJALIZACJA STARTOWA
-      // =====================================================================
       switchView(state.activeView || "infoserwis", false);
     })();
   </script>
