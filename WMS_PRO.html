@@ -4145,21 +4145,22 @@
           n.style.display = (!q || n.textContent.toLowerCase().includes(q)) ? "flex" : "none";
         });
       });
-
-      onEvt("chipKsef", "click", () => setView("ksef"));
-      onEvt("chipCompany", "click", () => openStudentLogin(state.activeStudentId || ""));
+      onEvt("chipCompany", "click", () => {
+        pullSummaryFromAppsScript().finally(() => openStudentLogin(state.activeStudentId || ""));
+      });
       onEvt("chipAdmin", "click", openAdminLogin);
-      onEvt("chipMag", "click", () => setView("magazyn"));
-      onEvt("chipSheets", "click", openSheetsModal);
-      onEvt("btnSidebarAdmin", "click", openAdminLogin);
-
-      onEvt("btnRibbonNew", "click", () => {
-        if (state.activeView === "ksef") openPurchaseInvoiceModal("KSeF");
-        else if (state.activeView === "zamowienia-mail") document.getElementById("openOrderModalBtn")?.click();
-        else if (state.activeView === "magazyn" || state.activeView === "dok-mag-fin") openWhModal("PZ");
-        else if (state.activeView === "kartoteki") document.getElementById("openProductModalBtn")?.click();
-        else if (state.activeView === "podmioty-uczniow") openCreateStudent();
-        else document.getElementById("openSaleModalBtn")?.click();
+      onEvt("infoRefreshBtn", "click", () => {
+        pullSummaryFromAppsScript().finally(() => {
+          renderAll();
+          toast("Odświeżono Infoserwis i podmioty z Arkusza Google.", "info");
+        });
+      });
+      onEvt("infoLoginBtn", "click", () => {
+        pullSummaryFromAppsScript().finally(() => openStudentLogin(state.activeStudentId || ""));
+      });
+      onEvt("infoAdminBtn", "click", openAdminLogin);
+      onEvt("infoOpenLoginBtn", "click", () => {
+        pullSummaryFromAppsScript().finally(() => openStudentLogin(state.activeStudentId || ""));
       });
 
       onEvt("btnRibbonPaperInv", "click", () => openPurchaseInvoiceModal("PAPIER"));
@@ -4190,11 +4191,6 @@
         }
       });
 
-      onEvt("infoRefreshBtn", "click", () => { renderAll(); toast("Odświeżono Infoserwis.", "info"); });
-      onEvt("infoLoginBtn", "click", () => openStudentLogin(state.activeStudentId || ""));
-      onEvt("infoAdminBtn", "click", openAdminLogin);
-      onEvt("infoOpenLoginBtn", "click", () => openStudentLogin(state.activeStudentId || ""));
-      onEvt("infoOpenCreateStudentBtn", "click", openCreateStudent);
       onEvt("linkToMagFin", "click", () => setView("dok-mag-fin"));
       onEvt("linkToSales", "click", () => setView("sprzedaz"));
       onEvt("linkToKsef", "click", () => setView("ksef"));
@@ -4218,29 +4214,108 @@
       onEvt("wmsInspPzBtn", "click", () => openWhModal("PZ"));
       onEvt("wmsInspMmBtn", "click", () => openWhModal("MM"));
       onEvt("openCreateStudentModalBtn", "click", openCreateStudent);
-      onEvt("openLoginModalBtn", "click", () => openStudentLogin());
-
-      document.querySelectorAll("#salesSubtabBar .nexo-subtab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll("#salesSubtabBar .nexo-subtab").forEach((x) => x.classList.remove("active"));
-          tab.classList.add("active");
-          state.salesTab = tab.getAttribute("data-sales-tab") || "all";
-          renderSales();
-        });
+      onEvt("openLoginModalBtn", "click", () => {
+        pullSummaryFromAppsScript().finally(() => openStudentLogin());
       });
 
-      document.querySelectorAll("#ksefSubtabBar .nexo-subtab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const val = tab.getAttribute("data-ksef-tab") || "odbior";
-          if (val === "arkusz") {
-            openSheetsModal();
-            return;
+      async function pullFromGoogleSheets() {
+        const url = (state.scriptUrl || DEFAULT_SCRIPT_URL).trim();
+        if (!url) return;
+        try {
+          const res = await fetch(url, { method: "GET" });
+          const data = await res.json();
+          if (data && data.ok) {
+            const t = new Date().toLocaleTimeString("pl-PL");
+            state.lastSyncStatus = `Połączono o ${t}`;
+            if (Array.isArray(data.students) && data.students.length) {
+              data.students.forEach((remoteSt) => {
+                const code = String(remoteSt.kthCode || "").trim().toUpperCase();
+                if (!code) return;
+                if (!state.kthRegistry.some((r) => String(r.kthCode || "").toUpperCase() === code)) {
+                  const numPart = parseInt(code.replace(/\D/g, ""), 10) || 0;
+                  state.kthRegistry.push({ kthCode: code, number: numPart, allocatedAt: remoteSt.createdAt || new Date().toISOString() });
+                }
+                const exists = state.students.find((s) => String(s.kthCode || "").toUpperCase() === code);
+                if (!exists) {
+                  state.students.push({
+                    id: remoteSt.id || ("stu_" + code),
+                    kthCode: code,
+                    companyName: remoteSt.companyName || code,
+                    studentName: remoteSt.studentName || "",
+                    nip: remoteSt.nip || "",
+                    krs: "",
+                    bdo: "",
+                    contact: "",
+                    street: "",
+                    postalCode: "",
+                    city: "",
+                    address: "",
+                    logo: "",
+                    station: remoteSt.station || "",
+                    pinHash: "",
+                    passHash: "",
+                    createdAt: remoteSt.createdAt || new Date().toISOString(),
+                    fromSheets: true
+                  });
+                } else {
+                  if (!exists.companyName && remoteSt.companyName) exists.companyName = remoteSt.companyName;
+                  if (!exists.studentName && remoteSt.studentName) exists.studentName = remoteSt.studentName;
+                  if (!exists.nip && remoteSt.nip) exists.nip = remoteSt.nip;
+                  if (!exists.station && remoteSt.station) exists.station = remoteSt.station;
+                }
+              });
+            }
+            const lbl = document.getElementById("sheetsStatusLabel");
+            if (lbl) lbl.textContent = state.lastSyncStatus;
+            saveState();
+            renderAll();
+            const c = data.counts || {};
+            toast(`Arkusz połączony! Podmioty: ${c.PODMIOTY_KTH || state.students.length}, Asortyment: ${c.ASORTYMENT || 0}, Ruchy: ${c.RUCHY_MAGAZYNOWE || 0}.`, "ok");
           }
-          document.querySelectorAll("#ksefSubtabBar .nexo-subtab").forEach((x) => x.classList.remove("active"));
-          tab.classList.add("active");
-          state.ksefTab = val;
-          renderKsef();
-        });
+        } catch (err) {
+          toast("Sprawdź wdrożenie Web App w Apps Script (dostęp: Wszyscy).", "err");
+        }
+      }
+
+      async function pullSummaryFromAppsScript() {
+        await pullFromGoogleSheets();
+      }
+
+      function openStudentLogin(preId = "") {
+        fillSelects();
+        const sel = document.getElementById("loginStudentSelect");
+        if (sel && state.students.length) {
+          if (preId && state.students.some((s) => s.id === preId)) {
+            sel.value = preId;
+          } else if (!sel.value) {
+            sel.value = state.students[0].id;
+          }
+        }
+        document.getElementById("loginPinInput").value = "";
+        document.getElementById("loginPassInput").value = "";
+        openMod("studentLoginModal");
+      }
+
+      onEvt("confirmStudentLoginBtn", "click", () => {
+        const id = document.getElementById("loginStudentSelect")?.value || "";
+        const pin = (document.getElementById("loginPinInput")?.value || "").trim();
+        const pass = (document.getElementById("loginPassInput")?.value || "").trim();
+        const st = state.students.find((s) => s.id === id);
+        if (!st) {
+          toast("Wybierz podmiot ucznia.", "warn");
+          return;
+        }
+        const hasLocalCredentials = !!(st.pinHash || st.passHash);
+        if (hasLocalCredentials && (hashSecret(pin) !== st.pinHash || hashSecret(pass) !== st.passHash)) {
+          toast("Nieprawidłowy PIN lub hasło podmiotu.", "err");
+          return;
+        }
+        state.activeStudentId = st.id;
+        logEvent(`Zalogowano do podmiotu [${st.kthCode}] ${st.companyName}.`);
+        saveState();
+        closeMod("studentLoginModal");
+        renderAll();
+        toast(`Zalogowano do firmy „${st.companyName}” (${st.kthCode}).`, "ok");
       });
 
       document.querySelectorAll("#wmsZoneButtons button[data-zone]").forEach((btn) => {
@@ -5095,6 +5170,7 @@
 
       setView(state.activeView || "infoserwis", false);
       renderAll();
+      pullFromGoogleSheets();
     })();
   </script>
 </body>
