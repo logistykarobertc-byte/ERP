@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROB-LOG | Wydawanie towarów z magazynu</title>
+<style>
+:root {
+ --bg:#101827;--panel:#19263a;--panel2:#22334b;
+ --text:#edf3fa;--muted:#a9b8cb;--accent:#36b6a0;
+ --blue:#438ee8;--red:#e46b72;--gold:#eab85b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;line-height:1.55;
+}
+header{
+ padding:28px 18px;text-align:center;
+ background:linear-gradient(130deg,#142c40,#164e59);
+ border-bottom:3px solid var(--accent);
+}
+header h1{margin:0;font-size:27px}
+header p{color:#c3d6e5;margin:8px 0}
+.brand{font-weight:bold;letter-spacing:3px;color:#70e1c8}
+main{max-width:950px;margin:25px auto;padding:0 15px}
+.panel{
+ background:var(--panel);border:1px solid #30445e;
+ border-radius:14px;padding:22px;margin-bottom:20px;
+}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step{
+ padding:13px 5px;text-align:center;background:var(--panel2);
+ border-radius:9px;color:var(--muted);font-size:14px;
+}
+.step.active{background:#176b66;color:white;font-weight:bold}
+.step.done{background:#285b4c;color:#b8ffe0}
+.progress{
+ height:9px;background:#34445a;border-radius:20px;
+ overflow:hidden;margin:17px 0;
+}
+.progress div{height:100%;background:var(--accent);width:0;transition:.3s}
+h2{font-size:22px;margin-top:0}
+h3{font-size:17px}
+.muted{color:var(--muted)}
+.question{
+ padding:17px;background:#202f45;border-radius:10px;
+ margin:14px 0;border-left:3px solid var(--blue);
+}
+.question p{margin:0 0 12px;font-weight:bold}
+.option{
+ display:flex;gap:10px;align-items:flex-start;
+ padding:10px;margin:7px 0;border:1px solid #43536b;
+ border-radius:8px;cursor:pointer;
+}
+.option:hover{background:#2c4059}
+.option input{margin-top:5px;accent-color:var(--accent)}
+input[type=text],input[type=number],select{
+ background:#101d30;color:white;border:1px solid #50647e;
+ border-radius:7px;padding:11px;font-size:16px;
+ max-width:100%;
+}
+input[type=number]{width:150px}
+.btn{
+ border:0;border-radius:8px;padding:12px 19px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+ margin:5px 5px 5px 0;background:var(--accent);color:#08231e;
+}
+.btn.secondary{background:#405775;color:white}
+.btn.gold{background:var(--gold);color:#34230b}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.feedback{
+ padding:13px;border-radius:8px;margin:12px 0;
+ background:#203d39;border:1px solid #397f6d;
+}
+.wrong{background:#482a34;border-color:#98505c}
+table{width:100%;border-collapse:collapse;margin:13px 0;font-size:14px}
+th,td{padding:10px;border:1px solid #43536b;text-align:left}
+th{background:#293c55}
+tr:nth-child(even){background:#202f45}
+.order-item{
+ display:flex;align-items:center;gap:10px;
+ background:#24364e;border:1px solid #435a75;
+ border-radius:9px;padding:12px;margin:9px 0;
+}
+.order-item .number{
+ background:#376c79;border-radius:6px;padding:5px 10px;
+ font-weight:bold;
+}
+.order-item .buttons{margin-left:auto;white-space:nowrap}
+.order-item button{
+ background:#405775;color:white;border:0;
+ padding:7px 11px;border-radius:5px;cursor:pointer;margin:2px;
+}
+.task{background:#202f45;padding:17px;border-radius:10px;margin:15px 0}
+.task label{display:block;margin:12px 0 5px}
+.result{
+ font-size:19px;font-weight:bold;color:#7ce0c4;
+}
+.hidden{display:none!important}
+small{color:var(--muted)}
+footer{text-align:center;color:#8195aa;padding:25px;font-size:13px}
+@media(max-width:600px){
+ header h1{font-size:21px}
+ .panel{padding:15px}
+ .steps{font-size:11px}
+ table{font-size:12px}
+ th,td{padding:6px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">ROB-LOG</div>
+ <h1>ZASADY WYDAWANIA TOWARÓW Z MAGAZYNU</h1>
+ <p>Interaktywny trening wiedzy i umiejętności logistycznych</p>
+</header>
+
+<main>
+ <div class="panel">
+  <h2>Informacje o ćwiczeniu</h2>
+  <p>Sprawdź swoją wiedzę w trzech etapach. Każdy etap należy ukończyć, aby przejść do następnego.</p>
+  <label>Imię i nazwisko:</label><br>
+  <input id="student" type="text" placeholder="Wpisz imię i nazwisko" style="width:100%;margin-top:7px">
+  <div class="steps">
+   <div class="step active" id="s1">01<br>TEST ABCD</div>
+   <div class="step" id="s2">02<br>KOLEJNOŚĆ</div>
+   <div class="step" id="s3">03<br>ZADANIA PRAKTYCZNE</div>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <small id="status">Etap 1 z 3</small>
+ </div>
+
+ <!-- KROK 1 -->
+ <section class="panel" id="stage1">
+  <h2>ETAP 1 – TEST ABCD</h2>
+  <p class="muted">10 pytań. W każdym pytaniu zaznacz jedną prawidłową odpowiedź. Za każdą poprawną odpowiedź otrzymujesz 1 punkt.</p>
+  <div id="quiz"></div>
+  <div id="result1"></div>
+  <div class="actions">
+   <button class="btn" onclick="checkQuiz()">SPRAWDŹ ODPOWIEDZI</button>
+   <button class="btn secondary" onclick="resetQuiz()">WYCZYŚĆ</button>
+   <button class="btn gold hidden" id="next1" onclick="goStage(2)">PRZEJDŹ DO KROKU 2 →</button>
+  </div>
+ </section>
+
+ <!-- KROK 2 -->
+ <section class="panel hidden" id="stage2">
+  <h2>ETAP 2 – UŁÓŻ CZYNNOŚCI W ODPOWIEDNIEJ KOLEJNOŚCI</h2>
+  <p>Przed Tobą proces wydawania towaru z magazynu. Ustaw czynności od pierwszej do ostatniej.</p>
+  <p class="muted">Użyj strzałek góra/dół przy każdej czynności.</p>
+  <div id="ordering"></div>
+  <div id="result2"></div>
+  <div class="actions">
+   <button class="btn" onclick="checkOrder()">SPRAWDŹ KOLEJNOŚĆ</button>
+   <button class="btn secondary" onclick="shuffleOrder()">POMIESZAJ PONOWNIE</button>
+   <button class="btn gold hidden" id="next2" onclick="goStage(3)">PRZEJDŹ DO KROKU 3 →</button>
+  </div>
+ </section>
+
+ <!-- KROK 3 -->
+ <section class="panel hidden" id="stage3">
+  <h2>ETAP 3 – FIFO, LIFO, FEFO I OBLICZENIA</h2>
+  <p class="muted">5 zadań praktycznych. Czytaj uważnie dane i wpisuj odpowiedzi. Każde zadanie jest warte 2 punkty.</p>
+
+  <div class="task">
+   <h3>ZADANIE 1 – FIFO</h3>
+   Magazyn posiada trzy partie tego samego produktu:
+   <table>
+    <tr><th>Partia</th><th>Data przyjęcia</th><th>Ilość</th></tr>
+    <tr><td>A</td><td>03.12.2026</td><td>120 szt.</td></tr>
+    <tr><td>B</td><td>08.12.2026</td><td>200 szt.</td></tr>
+    <tr><td>C</td><td>12.12.2026</td><td>150 szt.</td></tr>
+   </table>
+   Klient zamówił 170 sztuk. Magazyn stosuje FIFO.
+   <label>1. Którą partię należy rozpocząć wydawać?</label>
+   <select id="a1"><option value="">Wybierz...</option><option>A</option><option>B</option><option>C</option></select>
+   <label>2. Ile sztuk należy pobrać z kolejnej partii?</label>
+   <input type="number" id="a2" placeholder="Liczba sztuk">
+  </div>
+
+  <div class="task">
+   <h3>ZADANIE 2 – LIFO</h3>
+   W magazynie znajdują się następujące partie:
+   <table>
+    <tr><th>Partia</th><th>Data przyjęcia</th><th>Ilość</th></tr>
+    <tr><td>A</td><td>01.12.2026</td><td>100 szt.</td></tr>
+    <tr><td>B</td><td>05.12.2026</td><td>180 szt.</td></tr>
+    <tr><td>C</td><td>11.12.2026</td><td>220 szt.</td></tr>
+   </table>
+   Odbiorca zamówił 250 sztuk. Magazyn stosuje LIFO.
+   <label>1. Która partia zostanie wydana jako pierwsza?</label>
+   <select id="a3"><option value="">Wybierz...</option><option>A</option><option>B</option><option>C</option></select>
+   <label>2. Ile sztuk należy pobrać z kolejnej partii?</label>
+   <input type="number" id="a4" placeholder="Liczba sztuk">
+  </div>
+
+  <div class="task">
+   <h3>ZADANIE 3 – FEFO</h3>
+   W magazynie spożywczym znajdują się trzy partie produktu:
+   <table>
+    <tr><th>Partia</th><th>Data przyjęcia</th><th>Termin ważności</th></tr>
+    <tr><td>A</td><td>01.12.2026</td><td>30.06.2027</td></tr>
+    <tr><td>B</td><td>10.12.2026</td><td>15.02.2027</td></tr>
+    <tr><td>C</td><td>05.12.2026</td><td>30.04.2027</td></tr>
+   </table>
+   Klient zamówił 80 sztuk. Każda partia zawiera wystarczającą ilość towaru.
+   <label>1. Którą partię należy wydać jako pierwszą?</label>
+   <select id="a5"><option value="">Wybierz...</option><option>A</option><option>B</option><option>C</option></select>
+   <label>2. Jak nazywa się zasada, według której dokonano wyboru?</label>
+   <select id="a6"><option value="">Wybierz...</option><option>FIFO</option><option>LIFO</option><option>FEFO</option></select>
+  </div>
+
+  <div class="task">
+   <h3>ZADANIE 4 – OBLICZANIE OPAKOWAŃ I PALET</h3>
+   Przedsiębiorstwo otrzymało zamówienie na 750 sztuk produktu.
+   W jednym opakowaniu zbiorczym znajduje się 25 sztuk.
+   Na jednej palecie można umieścić 20 pełnych opakowań.
+   <label>1. Ile opakowań zbiorczych należy przygotować?</label>
+   <input type="number" id="a7" placeholder="Liczba opakowań">
+   <label>2. Ile pełnych palet należy przygotować?</label>
+   <input type="number" id="a8" placeholder="Liczba palet">
+   <label>3. Ile opakowań znajdzie się na ostatniej palecie?</label>
+   <input type="number" id="a9" placeholder="Liczba opakowań">
+  </div>
+
+  <div class="task">
+   <h3>ZADANIE 5 – WYDANIE CZĘŚCIOWE I STAN MAGAZYNOWY</h3>
+   W magazynie znajduje się 480 sztuk produktu.
+   Klient zamówił 350 sztuk. Podczas kompletacji stwierdzono, że 20 sztuk jest uszkodzonych i nie nadaje się do wydania.
+   <label>1. Ile sztuk pełnowartościowego towaru można wydać?</label>
+   <input type="number" id="a10" placeholder="Liczba sztuk">
+   <label>2. Ile sztuk pełnowartościowego towaru pozostanie w magazynie po realizacji zamówienia?</label>
+   <input type="number" id="a11" placeholder="Liczba sztuk">
+   <label>3. Ile sztuk brakuje do pełnej realizacji zamówienia?</label>
+   <input type="number" id="a12" placeholder="Liczba sztuk">
+  </div>
+
+  <div id="result3"></div>
+  <div class="actions">
+   <button class="btn" onclick="checkPractical()">ZAKOŃCZ I SPRAWDŹ WYNIK</button>
+  </div>
+ </section>
+
+ <section class="panel hidden" id="final">
+  <h2>WYNIKI KOŃCOWE</h2>
+  <p id="finalName"></p>
+  <div class="result" id="total"></div>
+  <p id="grade"></p>
+  <table>
+   <tr><th>Etap</th><th>Wynik</th><th>Maksimum</th></tr>
+   <tr><td>Test ABCD</td><td id="rquiz"></td><td>10</td></tr>
+   <tr><td>Kolejność czynności</td><td id="rorder"></td><td>8</td></tr>
+   <tr><td>Zadania praktyczne</td><td id="rpractice"></td><td>10</td></tr>
+  </table>
+  <div class="actions">
+   <button class="btn" onclick="window.print()">DRUKUJ / ZAPISZ PDF</button>
+   <button class="btn secondary" onclick="location.reload()">NOWY TEST</button>
+  </div>
+  <p class="muted">Wynik jest podsumowaniem wszystkich trzech etapów.</p>
+ </section>
+</main>
+
+<footer>
+ ROB-LOG | Materiały dydaktyczne – technikum logistyczne
+</footer>
+
+<script>
+const questions = [
+ ["Dokumentem potwierdzającym wydanie towaru odbiorcy zewnętrznemu jest:",
+  ["PZ","WZ","RW","MM"],1],
+ ["Dokument RW stosuje się przede wszystkim do:",
+  ["Przyjęcia towaru od dostawcy","Sprzedaży klientowi","Rozchodu materiałów na potrzeby własne","Przesunięcia między magazynami"],2],
+ ["Dokument MM służy do:",
+  ["Przesunięcia towaru między magazynami","Wydania klientowi","Przyjęcia dostawy","Potwierdzenia zapłaty"],0],
+ ["Zasada FIFO oznacza, że:",
+  ["Najdroższy towar wychodzi pierwszy","Ostatnio przyjęty towar wychodzi pierwszy","Towar z najkrótszą datą ważności wychodzi pierwszy","Najwcześniej przyjęty towar wychodzi pierwszy"],3],
+ ["Zasada FEFO opiera się na:",
+  ["Dacie przyjęcia","Terminach ważności","Wartości towaru","Wielkości opakowania"],1],
+ ["Który rodzaj kontroli polega na sprawdzeniu liczby sztuk?",
+  ["Jakościowa","Dokumentacyjna","Ilościowa","Techniczna"],2],
+ ["Co należy zrobić w przypadku stwierdzenia uszkodzenia towaru przed wydaniem?",
+  ["Wydać go bez informacji","Ukryć uszkodzenie","Zwiększyć ilość wydania","Wstrzymać wydanie uszkodzonych sztuk i zgłosić niezgodność"],3],
+ ["WZ i faktura sprzedaży:",
+  ["Są zawsze tym samym dokumentem","Pełnią różne funkcje – WZ potwierdza wydanie, faktura dokumentuje sprzedaż","Są dokumentami przyjęcia","Nie mają związku z wydaniem"],1],
+ ["Który system wspomaga zarządzanie lokalizacjami i wydaniami w magazynie?",
+  ["WMS","GPS","CRM","CAD"],0],
+ ["Jeżeli klient zamówił 100 sztuk, a magazyn posiada tylko 80 sztuk pełnowartościowych, magazynier powinien:",
+  ["Samodzielnie zmienić zamówienie","Wydać 100 sztuk, w tym uszkodzone","Zgłosić brak i uzgodnić dalsze postępowanie","Usunąć zamówienie"],2]
+];
+
+let quizScore=0, orderScore=0, practiceScore=0;
+let quizDone=false,orderDone=false,practiceDone=false;
+let current=1;
+
+function renderQuiz(){
+ document.getElementById("quiz").innerHTML=questions.map((q,i)=>`
+ <div class="question">
+ <p>${i+1}. ${q[0]}</p>
+ ${q[1].map((a,j)=>`
+ <label class="option">
+ <input type="radio" name="q${i}" value="${j}">
+ <span><b>${"ABCD"[j]}.</b> ${a}</span>
+ </label>`).join("")}
+ <div id="qfeedback${i}"></div>
+ </div>`).join("");
+}
+renderQuiz();
+
+function checkQuiz(){
+ if(quizDone)return;
+ if(questions.some((q,i)=>!document.querySelector(`input[name=q${i}]:checked`))){
+  alert("Odpowiedz na wszystkie 10 pytań.");return;
+ }
+ quizScore=0;
+ questions.forEach((q,i)=>{
+  let chosen=Number(document.querySelector(`input[name=q${i}]:checked`).value);
+  let ok=chosen===q[2];
+  if(ok)quizScore++;
+  document.getElementById("qfeedback"+i).innerHTML=
+  `<div class="feedback ${ok?"":"wrong"}">${ok?"✓ Poprawna odpowiedź":"✗ Niepoprawna odpowiedź"}.
+  Prawidłowo: <b>${"ABCD"[q[2]]}. ${q[1][q[2]]}</b></div>`;
+ });
+ quizDone=true;
+ document.getElementById("result1").innerHTML=
+ `<div class="feedback">Wynik etapu 1: <b>${quizScore}/10 pkt</b></div>`;
+ document.getElementById("next1").classList.remove("hidden");
+ document.querySelectorAll('#stage1 input').forEach(x=>x.disabled=true);
+}
+function resetQuiz(){
+ if(quizDone)return;
+ document.querySelectorAll('#stage1 input').forEach(x=>x.checked=false);
+}
+
+const correctOrder=[
+ "Otrzymanie dyspozycji wydania lub zamówienia.",
+ "Weryfikacja dokumentacji i dostępności zapasów.",
+ "Przygotowanie i pobranie towaru z lokalizacji magazynowych.",
+ "Kontrola ilościowa i jakościowa towaru.",
+ "Pakowanie i zabezpieczenie towaru.",
+ "Sporządzenie dokumentu wydania, np. WZ.",
+ "Przekazanie towaru odbiorcy lub przewoźnikowi.",
+ "Aktualizacja stanów magazynowych w systemie."
+];
+let orderItems=[];
+function shuffleOrder(){
+ if(orderDone)return;
+ orderItems=[...correctOrder];
+ for(let i=orderItems.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [orderItems[i],orderItems[j]]=[orderItems[j],orderItems[i]];
+ }
+ renderOrder();
+}
+function renderOrder(){
+ document.getElementById("ordering").innerHTML=orderItems.map((item,i)=>`
+ <div class="order-item">
+ <span class="number">${i+1}</span>
+ <span>${item}</span>
+ <span class="buttons">
+ <button onclick="moveItem(${i},-1)" ${i===0?"disabled":""}>↑</button>
+ <button onclick="moveItem(${i},1)" ${i===orderItems.length-1?"disabled":""}>↓</button>
+ </span>
+ </div>`).join("");
+}
+function moveItem(i,d){
+ if(orderDone)return;
+ let j=i+d;
+ if(j<0||j>=orderItems.length)return;
+ [orderItems[i],orderItems[j]]=[orderItems[j],orderItems[i]];
+ renderOrder();
+}
+shuffleOrder();
+
+function checkOrder(){
+ if(orderDone)return;
+ orderScore=orderItems.reduce((sum,item,i)=>sum+(item===correctOrder[i]?1:0),0);
+ orderDone=true;
+ document.getElementById("result2").innerHTML=`
+ <div class="feedback ${orderScore===8?"":"wrong"}">
+ Wynik etapu 2: <b>${orderScore}/8 pkt</b><br>
+ ${orderScore===8?"Doskonale! Wszystkie czynności ustawiono prawidłowo.":"Prawidłowa kolejność została przedstawiona poniżej."}
+ </div>
+ <ol>${correctOrder.map(x=>"<li>"+x+"</li>").join("")}</ol>`;
+ document.getElementById("next2").classList.remove("hidden");
+ renderOrder();
+}
+function goStage(n){
+ current=n;
+ [1,2,3].forEach(i=>{
+  document.getElementById("stage"+i).classList.toggle("hidden",i!==n);
+  document.getElementById("s"+i).className="step "+(i===n?"active":i<n?"done":"");
+ });
+ document.getElementById("bar").style.width=((n-1)*50)+"%";
+ document.getElementById("status").textContent="Etap "+n+" z 3";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function val(id){return document.getElementById(id).value.trim()}
+function checkPractical(){
+ if(practiceDone)return;
+ const answers=[
+  ["a1","A","Partia A – najwcześniej przyjęta."],
+  ["a2","50","170 - 120 = 50 sztuk z partii B."],
+  ["a3","C","Partia C – przyjęta jako ostatnia."],
+  ["a4","30","250 - 220 = 30 sztuk z partii B."],
+  ["a5","B","Partia B ma najwcześniejszy termin ważności."],
+  ["a6","FEFO","FEFO – pierwsze traci ważność, pierwsze wychodzi."],
+  ["a7","30","750 / 25 = 30 opakowań."],
+  ["a8","1","30 opakowań to jedna pełna paleta i część drugiej."],
+  ["a9","10","30 - 20 = 10 opakowań na drugiej palecie."],
+  ["a10","350","Można wydać 350 sztuk pełnowartościowego towaru."],
+  ["a11","110","480 - 20 uszkodzonych - 350 wydanych = 110 sztuk."],
+  ["a12","0","Pełnowartościowy zapas pozwala wydać całe zamówienie."]
+ ];
+ // Zadanie 4: jedna pełna paleta i 10 opakowań na drugiej.
+ // Zadanie 5: 350 sztuk jest dostępne i zamówienie może być zrealizowane.
+ let taskPoints=[0,0,0,0,0];
+ let taskAnswers=[answers.slice(0,2),answers.slice(2,4),
+                  answers.slice(4,6),answers.slice(6,9),
+                  answers.slice(9,12)];
+ taskAnswers.forEach((group,i)=>{
+  let correct=0;
+  group.forEach(a=>{
+   let el=document.getElementById(a[0]);
+   let ok=val(a[0]).toUpperCase()===a[1];
+   if(ok)correct++;
+   el.style.borderColor=ok?"#36b6a0":"#e46b72";
+  });
+  // 2 pkt za zadanie, przyznawane proporcjonalnie
+  taskPoints[i]=Math.round(correct/group.length*2*100)/100;
+ });
+ practiceScore=taskPoints.reduce((a,b)=>a+b,0);
+ practiceDone=true;
+ document.getElementById("result3").innerHTML=`
+ <div class="feedback">Wynik etapu 3: <b>${practiceScore.toFixed(2)}/10 pkt</b></div>
+ ${taskPoints.map((p,i)=>`<p>Zadanie ${i+1}: ${p.toFixed(2)}/2 pkt</p>`).join("")}
+ <h3>Klucz odpowiedzi</h3>
+ <ol>${answers.map(a=>`<li><b>${a[2]}</b></li>`).join("")}</ol>`;
+ document.querySelectorAll("#stage3 input,#stage3 select").forEach(x=>x.disabled=true);
+ document.querySelector("#stage3 .actions").classList.add("hidden");
+ showFinal();
+}
+
+function showFinal(){
+ document.getElementById("stage3").classList.add("hidden");
+ document.getElementById("final").classList.remove("hidden");
+ let total=quizScore+orderScore+practiceScore;
+ let grade=total>=34?"6 – celujący":total>=30?"5 – bardzo dobry":
+ total>=25?"4 – dobry":total>=19?"3 – dostateczny":
+ total>=15?"2 – dopuszczający":"1 – niedostateczny";
+ document.getElementById("finalName").textContent=
+ "Uczeń: "+(val("student")||"Nie podano");
+ document.getElementById("total").textContent=
+ "Wynik: "+total.toFixed(2)+"/28 punktów";
+ document.getElementById("grade").textContent="Ocena orientacyjna: "+grade;
+ document.getElementById("rquiz").textContent=quizScore+"/10";
+ document.getElementById("rorder").textContent=orderScore+"/8";
+ document.getElementById("rpractice").textContent=practiceScore.toFixed(2)+"/10";
+ document.getElementById("bar").style.width="100%";
+ document.querySelectorAll(".step").forEach(x=>x.className="step done");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
